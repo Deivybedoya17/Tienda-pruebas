@@ -1,0 +1,49 @@
+<!-- (La estructura visual) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras JS</title>
+    <link rel="stylesheet" href="./Estilos/styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <h1>Deivy Store 🛒</h1>
+            <button id="toggle-carrito" class="btn-carrito-icon">
+                🛒 <span id="contador-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container layout">
+        <main>
+            <h2>Nuestros Productos</h2>
+            <div id="contenedor-productos" class="grid-productos"></div>
+        </main>
+
+        <aside id="carrito-sidebar" class="carrito-sidebar">
+            <div class="carrito-header">
+                <h2>Tu Carrito</h2>
+                <button id="cerrar-carrito" class="btn-cerrar">X</button>
+            </div>
+            
+            <div id="contenedor-carrito" class="carrito-items">
+                <p class="carrito-vacio">Tu carrito está vacío.</p>
+            </div>
+
+            <div class="carrito-footer">
+                <div class="subtotal">
+                    <span>Subtotal:</span>
+                    <strong id="precio-subtotal">$0</strong>
+                </div>
+                <button id="btn-vaciar" class="btn-danger">Vaciar Carrito</button>
+            </div>
+        </aside>
+    </div>
+
+    <script type="module" src="./Js/app.js"></script>
+</body>
+</html>

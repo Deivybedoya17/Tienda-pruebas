@@ -1,0 +1,206 @@
+/* --- 1. Variables y Reset (Para un diseño consistente) --- */
+:root {
+    --primary: #2563eb;       
+    --danger: #ef4444;        
+    --dark: #1f2937;          
+    --light: #f3f4f6;         
+    --white: #ffffff;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+}
+
+* {
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif; 
+    background-color: var(--light);
+    color: var(--dark);
+    line-height: 1.5;
+}
+
+/* --- 2. Layout Principal (Grid Responsive) --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.header {
+    background: var(--white);
+    padding: 1rem 0;
+    box-shadow: var(--shadow);
+    position: sticky; 
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- 3. Grid de Productos (Requisito 2.1 - Cards) --- */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* --- 4. Diseño de las Cards (Tarjetas) --- */
+.card {
+    background: var(--white);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s; /* Animación suave */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Efecto de elevación al pasar el mouse */
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; 
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.card .precio { font-size: 1.25rem; font-weight: bold; color: var(--primary); }
+
+/* Botones (Estados hover/focus) */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 0.25rem;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-agregar {
+    background-color: var(--primary);
+    color: var(--white);
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.btn-agregar:hover { background-color: #1d4ed8; }
+
+/* --- 5. Carrito Sidebar (Requisito 2.2) --- */
+.layout {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+    grid-template-columns: 1fr; 
+}
+
+/* Estilo del contenedor del carrito */
+.carrito-sidebar {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    height: fit-content; /* Se ajusta al contenido */
+}
+
+.carrito-items {
+    max-height: 400px;
+    overflow-y: auto; /* Scroll si hay muchos productos */
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    margin: 1rem 0;
+    padding: 1rem 0;
+}
+
+/* Ítem individual del carrito */
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed #e5e7eb;
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: white;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* --- 6. Media Queries (Responsive Desktop) --- */
+/* Cuando la pantalla sea mayor a 768px (Tablet/PC) */
+@media (min-width: 768px) {
+    .layout {
+        /* Layout de 2 columnas: 3 partes productos, 1 parte carrito */
+        grid-template-columns: 3fr 1fr; 
+    }
+    
+    .carrito-sidebar {
+        position: sticky; 
+        top: 90px;
+    }
+}
+
+/* --- Estilos para los controles de cantidad --- */
+.item-carrito {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.controles-cantidad {
+    display: flex;
+    align-items: center;
+    background: #f3f4f6;
+    border-radius: 5px;
+    padding: 2px;
+}
+
+.btn-cantidad {
+    background: white;
+    border: 1px solid #ddd;
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.btn-cantidad:hover {
+    background: #e5e7eb;
+}
+
+.cantidad {
+    margin: 0 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.info-producto small {
+    display: block;
+    color: #666;
+}
+
+
+.carrito-footer {
+    border-top: 2px solid #eee;
+    padding-top: 1rem;
+    margin-top: auto; /* Empuja el footer al fondo si hay espacio */
+}
